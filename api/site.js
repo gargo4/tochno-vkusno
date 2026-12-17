@@ -11,6 +11,6 @@ module.exports = async function (req, res) {
     res.setHeader('CDN-Cache-Control', 'max-age=10, stale-while-revalidate=30');   // сервер Vercel держит копию 10 секунд
     res.end(JSON.stringify(site));
   } catch (e) {
-    send(res, 500, { error: 'load_failed' });
+    send(res, 500, { error: 'load_failed', reason: String(e && e.message || e).slice(0, 200) });
   }
 };
