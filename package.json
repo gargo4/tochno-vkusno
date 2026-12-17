@@ -1,0 +1,8 @@
+{
+  "name": "tochno-vkusno",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Витрина десертов «Точно Вкусно» с админкой. Товары, баннеры и фото хранятся в Vercel Blob.",
+  "dependencies": { "@vercel/blob": "^1.1.1" },
+  "engines": { "node": ">=20" }
+}

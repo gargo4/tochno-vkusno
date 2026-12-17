@@ -1,0 +1,162 @@
+{
+ "products": [
+  {
+   "id": "banan",
+   "cat": "des",
+   "name": "Банан в шоколаде",
+   "price": 150,
+   "img": "/img/banan.jpg",
+   "badge": "Хит",
+   "desc": "Банан на палочке в молочном шоколаде с шоколадной паутинкой.",
+   "inStock": true,
+   "from": false
+  },
+  {
+   "id": "klub",
+   "cat": "des",
+   "name": "Клубника в молочном шоколаде",
+   "price": 150,
+   "img": "/img/klubnika.jpg",
+   "badge": "Хит",
+   "desc": "Свежая клубника в бельгийском молочном шоколаде, поштучно.",
+   "inStock": true,
+   "from": false
+  },
+  {
+   "id": "tri",
+   "cat": "cup",
+   "name": "Три шоколада",
+   "price": 300,
+   "img": "/img/tri.jpg",
+   "badge": "Новинка",
+   "desc": "Нежный мусс из тёмного, молочного и белого шоколада в стаканчике.",
+   "inStock": true,
+   "from": false
+  },
+  {
+   "id": "b1",
+   "cat": "bento",
+   "name": "Бенто «С днём рождения»",
+   "price": 1700,
+   "img": "/img/bento-dr.jpg",
+   "badge": "",
+   "desc": "Мини-торт на 2–4 порции с надписью по желанию.",
+   "inStock": true,
+   "from": false
+  },
+  {
+   "id": "b2",
+   "cat": "bento",
+   "name": "Бенто «Маме»",
+   "price": 1800,
+   "img": "/img/bento-mame.jpg",
+   "badge": "",
+   "desc": "Бенто с клубникой и нежным кремом, в коробочке.",
+   "inStock": true,
+   "from": false
+  },
+  {
+   "id": "t1",
+   "cat": "cake",
+   "name": "Торт «Клубничный фрезье»",
+   "price": 3400,
+   "img": "/img/klubnichnyj.jpg",
+   "badge": "",
+   "desc": "Ванильный бисквит, крем-муслин и свежая клубника. 1,5 кг.",
+   "inStock": true,
+   "from": true
+  },
+  {
+   "id": "t2",
+   "cat": "cake",
+   "name": "Торт «Фисташковый»",
+   "price": 3600,
+   "img": "/img/fistashkovyj.jpg",
+   "badge": "",
+   "desc": "Фисташковый бисквит и малиновый конфи. 1,5 кг.",
+   "inStock": true,
+   "from": true
+  },
+  {
+   "id": "t3",
+   "cat": "cake",
+   "name": "Торт «Шоколад и ягоды»",
+   "price": 3200,
+   "img": "/img/shokolad-yagody.jpg",
+   "badge": "",
+   "desc": "Шоколадный бисквит, ганаш и лесные ягоды. 1,5 кг.",
+   "inStock": true,
+   "from": true
+  },
+  {
+   "id": "t4",
+   "cat": "cake",
+   "name": "Торт «Ванильный с ягодами»",
+   "price": 4500,
+   "img": "/img/dvuhyarusnyj.jpg",
+   "badge": "",
+   "desc": "Двухъярусный торт на праздник, украшение ягодами.",
+   "inStock": true,
+   "from": true
+  },
+  {
+   "id": "t5",
+   "cat": "cake",
+   "name": "Торт «Клубника в шоколаде»",
+   "price": 3000,
+   "img": "/img/shokolad-klubnika.jpg",
+   "badge": "",
+   "desc": "Шоколадный торт с клубникой в шоколаде сверху.",
+   "inStock": true,
+   "from": true
+  },
+  {
+   "id": "c1",
+   "cat": "mini",
+   "name": "Капкейки ягодные, 6 шт",
+   "price": 1650,
+   "img": "/img/kapkejki.jpg",
+   "badge": "",
+   "desc": "Шапочка из сливочного крема и свежие ягоды.",
+   "inStock": true,
+   "from": false
+  },
+  {
+   "id": "m1",
+   "cat": "mini",
+   "name": "Макаронс, 6 шт",
+   "price": 1200,
+   "img": "/img/makaronc.jpg",
+   "badge": "",
+   "desc": "Ассорти вкусов в подарочной коробке.",
+   "inStock": true,
+   "from": false
+  }
+ ],
+ "banners": [
+  {
+   "label": "Хит недели",
+   "title": "Клубника в шоколаде",
+   "text": "Свежая клубника и молочный шоколад, поштучно.",
+   "burst": "150 ₽",
+   "img": "/img/klubnika.jpg",
+   "product": "klub"
+  },
+  {
+   "label": "Новинка",
+   "title": "Три шоколада",
+   "text": "Мусс в три слоя в фирменном стаканчике.",
+   "burst": "NEW",
+   "img": "/img/tri.jpg",
+   "product": "tri"
+  },
+  {
+   "label": "Любимое детьми",
+   "title": "Банан в шоколаде",
+   "text": "На палочке, удобно взять с собой.",
+   "burst": "150 ₽",
+   "img": "/img/banan.jpg",
+   "product": "banan"
+  }
+ ]
+}

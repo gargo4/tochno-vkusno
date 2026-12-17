@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка — Точно Вкусно</title>
+<meta name="theme-color" content="#2b1710">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ТВ Админка">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<main class="wrap">
+
+  <section id="gate" class="gate">
+    <img src="/img/logo.png" alt="Точно Вкусно" class="gate-logo">
+    <h1>Вход для владельца</h1>
+    <p>Введите пароль, чтобы менять десерты и баннеры.</p>
+    <input type="password" id="pw" placeholder="Пароль" autocomplete="current-password">
+    <div class="err" id="gateErr" hidden></div>
+    <button type="button" class="send" id="pwGo">Войти</button>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top">
+      <img src="/img/logo.png" alt="Точно Вкусно" class="top-logo">
+      <div class="top-btns">
+        <a class="ghost" href="/" target="_blank" rel="noopener">Открыть сайт</a>
+        <button type="button" class="ghost" id="logout">Выйти</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button type="button" class="on" data-tab="prod">Десерты</button>
+      <button type="button" data-tab="ban">Баннеры</button>
+    </nav>
+
+    <div id="tabProd">
+      <button type="button" class="send" id="addBtn">+ Добавить десерт</button>
+      <div id="list" class="alist"></div>
+    </div>
+
+    <div id="tabBan" hidden>
+      <p class="hint">Баннеры — большие слайды вверху сайта. Можно до 5 штук, они листаются сами.</p>
+      <button type="button" class="send" id="addBan">+ Добавить баннер</button>
+      <div id="bList" class="alist"></div>
+    </div>
+  </section>
+
+  <!-- десерт -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle">Новый десерт</h2>
+      <div class="field"><span class="label">Фото</span>
+        <div class="photo">
+          <div class="pic" id="prev">Нет фото</div>
+          <div class="pbtns"><label class="ghost file">Выбрать фото<input type="file" id="file" accept="image/*" hidden></label>
+            <button type="button" class="ghost" id="recrop" hidden>Обрезать</button></div>
+        </div>
+      </div>
+      <div class="field"><label class="label" for="fName">Название</label>
+        <input type="text" id="fName" maxlength="80" placeholder="Например: Клубника в шоколаде"></div>
+      <div class="two">
+        <div class="field"><label class="label" for="fCat">Раздел</label><select id="fCat"></select></div>
+        <div class="field"><label class="label" for="fBadge">Значок</label>
+          <select id="fBadge"><option value="">Без значка</option><option>Хит</option><option>Новинка</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label class="label" for="fPrice">Цена, ₽</label>
+          <input type="number" id="fPrice" inputmode="numeric" min="0" step="1" placeholder="150"></div>
+        <label class="check mid"><input type="checkbox" id="fFrom"> Цена «от»</label>
+      </div>
+      <div class="field"><label class="label" for="fDesc">Описание</label>
+        <textarea id="fDesc" rows="3" maxlength="300" placeholder="Коротко: из чего, какой вес"></textarea></div>
+      <label class="check"><input type="checkbox" id="fStock" checked> В наличии</label>
+      <div class="err" id="formErr" hidden></div>
+      <div class="sheet-btns">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="button" class="send" id="save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- баннер -->
+  <div class="sheet" id="bSheet" hidden>
+    <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="bTitle">
+      <h2 id="bTitle">Новый баннер</h2>
+      <div class="field"><span class="label">Фото</span>
+        <div class="photo">
+          <div class="pic wide" id="bPrev">Нет фото</div>
+          <div class="pbtns"><label class="ghost file">Выбрать фото<input type="file" id="bFile" accept="image/*" hidden></label>
+            <button type="button" class="ghost" id="bRecrop" hidden>Обрезать</button></div>
+        </div>
+      </div>
+      <div class="field"><label class="label" for="bLabel">Надпись сверху</label>
+        <input type="text" id="bLabel" maxlength="30" placeholder="Хит недели"></div>
+      <div class="field"><label class="label" for="bName">Заголовок</label>
+        <input type="text" id="bName" maxlength="60" placeholder="Клубника в шоколаде"></div>
+      <div class="field"><label class="label" for="bText">Текст</label>
+        <input type="text" id="bText" maxlength="120" placeholder="Свежая клубника и молочный шоколад"></div>
+      <div class="two">
+        <div class="field"><label class="label" for="bBurst">Звёздочка</label>
+          <input type="text" id="bBurst" maxlength="10" placeholder="−20% или 150 ₽"></div>
+        <div class="field"><label class="label" for="bProd">Кнопка «Заказать»</label><select id="bProd"></select></div>
+      </div>
+      <div class="err" id="bErr" hidden></div>
+      <div class="sheet-btns">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="button" class="send" id="bSave">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</main>
+<script src="/admin/crop.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

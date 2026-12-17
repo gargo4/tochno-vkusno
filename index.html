@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Точно Вкусно — премиум десерты</title>
+<meta name="theme-color" content="#2b1710">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Точно Вкусно">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Точно Вкусно, наверх"><img src="img/logo.png" alt="Точно Вкусно — премиум десерты"></a>
+  <a class="round wa" id="topWa" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>
+  </a>
+</header>
+
+<main class="wrap" id="top">
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+    <input id="q" type="search" placeholder="Поиск по десертам" autocomplete="off">
+  </label>
+
+  <section class="hero" id="hero" aria-label="Хиты">
+    <div class="slides" id="slides"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="perks" aria-label="Почему мы">
+    <div><b>Свежие</b><span>готовим в день заказа</span></div>
+    <div><b>Без переписки</b><span>заказ сразу в WhatsApp</span></div>
+    <div><b>Самовывоз</b><span>или доставка по Грозному</span></div>
+  </section>
+
+  <nav class="chips" id="chips" aria-label="Разделы"></nav>
+
+  <h2 class="sec" id="secTitle"><i>✦</i><span>Все десерты</span></h2>
+  <section class="grid" id="grid" aria-live="polite"><p class="loading">Загружаем меню…</p></section>
+
+  <section class="builder" id="builder" aria-labelledby="bTitle">
+    <div class="b-head">
+      <span class="label">Индивидуальный заказ</span>
+      <h2 id="bTitle">Соберите свой торт</h2>
+      <p>Выберите повод, вес и начинку. Кондитер ответит в WhatsApp и подтвердит цену.</p>
+    </div>
+    <div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="field"><span class="lbl">1. Повод</span>
+      <div class="opts" id="occ"></div></div>
+    <div class="field"><span class="lbl">2. Вес</span>
+      <div class="weight">
+        <button type="button" class="step" data-w="-1" aria-label="Меньше">−</button>
+        <div class="wval"><b id="wv">2</b> кг<small id="wp">≈ 8–10 гостей</small></div>
+        <button type="button" class="step" data-w="1" aria-label="Больше">+</button>
+      </div>
+      <input type="range" id="wr" min="1" max="6" step="0.5" value="2" aria-label="Вес торта"></div>
+    <div class="field"><span class="lbl">3. Начинка</span>
+      <div class="fills" id="fills"></div></div>
+    <div class="field two">
+      <label><span class="lbl">4. Надпись на торте</span><input id="txt" maxlength="40" placeholder="Например: С днём рождения, Амина!"></label>
+      <label><span class="lbl">5. Дата</span><input id="date" type="date"></label>
+    </div>
+    <div class="estimate"><span>Ориентировочно</span><b id="est">—</b></div>
+    <button type="button" class="primary" id="bSend">Отправить заявку в WhatsApp</button>
+    <p class="hint">Цена примерная, точную назовёт кондитер.</p>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <h2 class="sec"><i>✦</i><span>Контакты</span></h2>
+    <div class="ccard">
+      <div><span class="lbl">Заказы и вопросы</span><b>+7 938 909-62-22</b><small>Грозный · самовывоз и доставка</small></div>
+      <div class="cbtns"><a class="ghost" href="tel:+79389096222">Позвонить</a><a class="primary sm" id="cWa" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+  </section>
+
+  <footer class="foot"><a href="https://t.me/antracit_develoopment" target="_blank" rel="noopener">Made by <b>ANTRACIT</b></a></footer>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in"><span id="barN">0 шт.</span><b id="barSum">0 ₽</b></div>
+  <button type="button" class="primary" id="barGo">Оформить</button>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#top" class="on" data-t="top"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Меню</span></a>
+  <a href="#fav" data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Избранное</span></a>
+  <a href="#builder" data-t="builder"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-6h14v6M7 14v-3h10v3M12 11V8"/><circle cx="12" cy="6" r="1.6"/></svg><span>Свой торт</span></a>
+  <a href="#contacts" data-t="contacts"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Контакты</span></a>
+  <a href="#cart" data-t="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Корзина</span><b id="tabN" hidden>0</b></a>
+</nav>
+
+<div class="sheet" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cartT">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-in">
+    <div class="sheet-hd"><h2 id="cartT">Корзина</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
+    <p class="empty" id="cartEmpty">Пока пусто. Добавьте десерты из меню.</p>
+    <ul class="cart" id="cartList"></ul>
+    <div id="cartForm">
+      <label class="f"><span class="lbl">Ваше имя</span><input id="name" placeholder="Как к вам обращаться"></label>
+      <div class="f"><span class="lbl">Получение</span>
+        <div class="seg" id="get"><button class="on" data-v="pickup">Самовывоз</button><button data-v="delivery">Доставка</button></div></div>
+      <label class="f" id="addrF" hidden><span class="lbl">Адрес</span><input id="addr" placeholder="Улица, дом"></label>
+      <label class="f"><span class="lbl">Пожелания</span><textarea id="note" rows="2" placeholder="Время, упаковка, открытка"></textarea></label>
+      <div class="total"><span>Итого</span><b id="total">0 ₽</b></div>
+      <button class="primary" id="send">Отправить заказ в WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="pv" hidden role="dialog" aria-modal="true">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-in pv-in" id="pvIn"></div>
+</div>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
