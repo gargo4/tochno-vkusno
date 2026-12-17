@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var CATS = [['des', 'В шоколаде'], ['cup', 'В стаканчиках'], ['bento', 'Бенто'], ['cake', 'Торты'], ['mini', 'Капкейки и макаронс']];
+  var CATS = [['cake', 'Торты'], ['bento', 'Бенто'], ['cheese', 'Чизкейки'], ['tart', 'Тарты'], ['dubai', 'Дубайский шоколад'], ['des', 'Фрукты в шоколаде'], ['cup', 'В стаканчиках'], ['mini', 'Капкейки и макаронс'], ['buffet', 'Фуршет']];
   var catName = {}; CATS.forEach(function (c) { catName[c[0]] = c[1]; });
   var token = '', products = [], banners = [], editing = null, bEditing = -1, photo = '', bPhoto = '', busy = false;
 
@@ -104,7 +104,7 @@
   function openForm(p) {
     editing = p || null; photo = p ? p.img : '';
     $('sheetTitle').textContent = p ? 'Изменить десерт' : 'Новый десерт';
-    $('fName').value = p ? p.name : ''; $('fCat').value = p ? p.cat : 'des'; $('fBadge').value = p ? p.badge : '';
+    $('fName').value = p ? p.name : ''; $('fCat').value = p ? p.cat : 'cake'; $('fBadge').value = p ? p.badge : '';
     $('fPrice').value = p ? p.price : ''; $('fFrom').checked = !!(p && p.from);
     $('fDesc').value = p ? p.desc : ''; $('fStock').checked = p ? p.inStock : true;
     setPrev($('prev'), 'recrop', photo); show($('formErr'), '');

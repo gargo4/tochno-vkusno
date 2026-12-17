@@ -2,11 +2,15 @@
 const WA = '79389096222';
 const CATS = [
   { id: 'all', name: 'Все', icon: '✦' },
-  { id: 'des', name: 'В шоколаде', icon: '🍫' },
-  { id: 'cup', name: 'В стаканчиках', icon: '🥛' },
-  { id: 'bento', name: 'Бенто', icon: '🎁' },
   { id: 'cake', name: 'Торты', icon: '🎂' },
-  { id: 'mini', name: 'Капкейки и макаронс', icon: '🧁' }
+  { id: 'bento', name: 'Бенто', icon: '🎁' },
+  { id: 'cheese', name: 'Чизкейки', icon: '🍰' },
+  { id: 'tart', name: 'Тарты', icon: '🥧' },
+  { id: 'dubai', name: 'Дубайский шоколад', icon: '🍫' },
+  { id: 'des', name: 'Фрукты в шоколаде', icon: '🍓' },
+  { id: 'cup', name: 'В стаканчиках', icon: '🥛' },
+  { id: 'mini', name: 'Капкейки и макаронс', icon: '🧁' },
+  { id: 'buffet', name: 'Фуршет', icon: '🥂' }
 ];
 const OCC = [['🎂', 'День рождения'], ['💍', 'Свадьба'], ['🧸', 'Детский'], ['🤍', 'Просто так']];
 const FILLS = [['Шоколадная', '#5a3322'], ['Клубника-сливки', '#e7889a'], ['Фисташка-малина', '#9bb06a'], ['Красный бархат', '#a3273a'], ['Медовая', '#d9a54a']];
@@ -53,7 +57,7 @@ $('hero').addEventListener('touchend', (e) => { if (tx0 === null) return; const 
 /* chips + grid */
 const count = (c) => c === 'all' ? ITEMS.length : ITEMS.filter((i) => i.cat === c).length;
 function chips() {
-  $('chips').innerHTML = CATS.map((c) => `<button class="chip${c.id === cat && !favOnly ? ' on' : ''}" data-c="${c.id}"><span>${c.icon}</span>${c.name} <small>${count(c.id)}</small></button>`).join('');
+  $('chips').innerHTML = CATS.filter((c) => c.id === 'all' || c.id === cat || count(c.id) > 0).map((c) => `<button class="chip${c.id === cat && !favOnly ? ' on' : ''}" data-c="${c.id}"><span>${c.icon}</span>${c.name} <small>${count(c.id)}</small></button>`).join('');
 }
 function ctl(it) {
   if (!it.inStock) return '';

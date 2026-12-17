@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const { put, list, del } = require('@vercel/blob');
 
 const KEY = 'data/site.json';
-const CATS = ['des', 'cup', 'bento', 'cake', 'mini'];
+const CATS = ['cake', 'bento', 'cheese', 'tart', 'dubai', 'des', 'cup', 'mini', 'buffet'];
 const BADGES = ['', 'Хит', 'Новинка'];
 
 function send(res, code, obj) {
