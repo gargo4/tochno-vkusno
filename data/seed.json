@@ -1,4 +1,51 @@
 {
+ "categories": [
+  {
+   "id": "cake",
+   "name": "Торты",
+   "icon": "🎂"
+  },
+  {
+   "id": "bento",
+   "name": "Бенто",
+   "icon": "🎁"
+  },
+  {
+   "id": "cheese",
+   "name": "Чизкейки",
+   "icon": "🍰"
+  },
+  {
+   "id": "tart",
+   "name": "Тарты",
+   "icon": "🥧"
+  },
+  {
+   "id": "dubai",
+   "name": "Дубайский шоколад",
+   "icon": "🍫"
+  },
+  {
+   "id": "des",
+   "name": "Фрукты в шоколаде",
+   "icon": "🍓"
+  },
+  {
+   "id": "cup",
+   "name": "В стаканчиках",
+   "icon": "🥛"
+  },
+  {
+   "id": "mini",
+   "name": "Капкейки и макаронс",
+   "icon": "🧁"
+  },
+  {
+   "id": "buffet",
+   "name": "Фуршет",
+   "icon": "🥂"
+  }
+ ],
  "products": [
   {
    "id": "banan",

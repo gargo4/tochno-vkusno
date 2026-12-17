@@ -40,12 +40,19 @@
     </div>
     <nav class="tabs" id="tabs">
       <button type="button" class="on" data-tab="prod">Десерты</button>
+      <button type="button" data-tab="cat">Разделы</button>
       <button type="button" data-tab="ban">Баннеры</button>
     </nav>
 
     <div id="tabProd">
       <button type="button" class="send" id="addBtn">+ Добавить десерт</button>
       <div id="list" class="alist"></div>
+    </div>
+
+    <div id="tabCat" hidden>
+      <p class="hint">Разделы — вкладки над десертами на сайте. Раздел без десертов на сайте не показывается.</p>
+      <button type="button" class="send" id="addCat">+ Добавить раздел</button>
+      <div id="cList" class="alist"></div>
     </div>
 
     <div id="tabBan" hidden>
@@ -85,6 +92,23 @@
       <div class="sheet-btns">
         <button type="button" class="ghost" data-close>Отмена</button>
         <button type="button" class="send" id="save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- раздел -->
+  <div class="sheet" id="cSheet" hidden>
+    <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+      <h2 id="cTitle">Новый раздел</h2>
+      <div class="field"><label class="label" for="cName">Название</label>
+        <input type="text" id="cName" maxlength="40" placeholder="Например: Чизкейки"></div>
+      <div class="field"><span class="label">Значок</span>
+        <div class="emojis" id="cEmo"></div>
+        <input type="text" id="cIcon" maxlength="8" placeholder="Или вставьте свой эмодзи" class="emo-in"></div>
+      <div class="err" id="cErr" hidden></div>
+      <div class="sheet-btns">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="button" class="send" id="cSave">Сохранить</button>
       </div>
     </div>
   </div>

@@ -3,7 +3,6 @@ const crypto = require('crypto');
 const { put, list, del } = require('@vercel/blob');
 
 const KEY = 'data/site.json';
-const CATS = ['cake', 'bento', 'cheese', 'tart', 'dubai', 'des', 'cup', 'mini', 'buffet'];
 const BADGES = ['', 'Хит', 'Новинка'];
 
 function send(res, code, obj) {
@@ -68,11 +67,15 @@ async function loadSite() {
   const r = await fetch(b.url + (b.url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
   if (!r.ok) throw new Error('blob_read_' + r.status);
   const d = await r.json();
-  return { products: Array.isArray(d.products) ? d.products : [], banners: Array.isArray(d.banners) ? d.banners : [] };
+  return {
+    categories: Array.isArray(d.categories) && d.categories.length ? d.categories : seed().categories,
+    products: Array.isArray(d.products) ? d.products : [],
+    banners: Array.isArray(d.banners) ? d.banners : []
+  };
 }
 
 async function saveSite(site) {
-  await put(KEY, JSON.stringify({ products: site.products, banners: site.banners, updated: new Date().toISOString() }), {
+  await put(KEY, JSON.stringify({ categories: site.categories, products: site.products, banners: site.banners, updated: new Date().toISOString() }), {
     access: 'public',
     contentType: 'application/json',
     addRandomSuffix: false,
@@ -87,7 +90,7 @@ function cleanImg(u) {
   return /^https:\/\//.test(u) || /^http:\/\/localhost[:/]/.test(u) || /^\/img\/[\w.-]+$/.test(u) ? u : '';
 }
 
-function cleanProduct(p) {
+function cleanProduct(p, catIds) {
   if (!p || typeof p !== 'object') return null;
   const name = str(p.name, 80);
   const price = Math.round(Number(p.price));
@@ -96,7 +99,7 @@ function cleanProduct(p) {
   return {
     id: id,
     name: name,
-    cat: CATS.indexOf(p.cat) >= 0 ? p.cat : 'des',
+    cat: catIds.indexOf(p.cat) >= 0 ? p.cat : catIds[0],
     price: price,
     from: !!p.from,
     badge: BADGES.indexOf(p.badge) >= 0 ? p.badge : '',
@@ -104,6 +107,14 @@ function cleanProduct(p) {
     img: cleanImg(p.img),
     inStock: p.inStock !== false
   };
+}
+
+function cleanCategory(c) {
+  if (!c || typeof c !== 'object') return null;
+  const name = str(c.name, 40);
+  if (!name) return null;
+  const id = str(c.id, 40).replace(/[^a-zA-Z0-9_-]/g, '') || 'c' + crypto.randomBytes(4).toString('hex');
+  return { id: id === 'all' ? 'c-all' : id, name: name, icon: str(c.icon, 8) || '✦' };
 }
 
 function cleanBanner(b) {
@@ -131,4 +142,4 @@ async function dropUnused(before, after) {
   if (stale.length) { try { await del(stale); } catch (e) { /* не страшно */ } }
 }
 
-module.exports = { send, readBody, readJson, passwordOk, makeToken, isAdmin, loadSite, saveSite, cleanProduct, cleanBanner, dropUnused, put };
+module.exports = { send, readBody, readJson, passwordOk, makeToken, isAdmin, loadSite, saveSite, cleanProduct, cleanCategory, cleanBanner, dropUnused, put };

@@ -1,17 +1,7 @@
 /* Точно Вкусно — витрина десертов. Товары и баннеры приходят из /api/site (их меняют в /admin/). Заказ уходит в WhatsApp готовым текстом. */
 const WA = '79389096222';
-const CATS = [
-  { id: 'all', name: 'Все', icon: '✦' },
-  { id: 'cake', name: 'Торты', icon: '🎂' },
-  { id: 'bento', name: 'Бенто', icon: '🎁' },
-  { id: 'cheese', name: 'Чизкейки', icon: '🍰' },
-  { id: 'tart', name: 'Тарты', icon: '🥧' },
-  { id: 'dubai', name: 'Дубайский шоколад', icon: '🍫' },
-  { id: 'des', name: 'Фрукты в шоколаде', icon: '🍓' },
-  { id: 'cup', name: 'В стаканчиках', icon: '🥛' },
-  { id: 'mini', name: 'Капкейки и макаронс', icon: '🧁' },
-  { id: 'buffet', name: 'Фуршет', icon: '🥂' }
-];
+const ALL = { id: 'all', name: 'Все', icon: '✦' };
+let CATS = [ALL]; // разделы приходят из админки
 const OCC = [['🎂', 'День рождения'], ['💍', 'Свадьба'], ['🧸', 'Детский'], ['🤍', 'Просто так']];
 const FILLS = [['Шоколадная', '#5a3322'], ['Клубника-сливки', '#e7889a'], ['Фисташка-малина', '#9bb06a'], ['Красный бархат', '#a3273a'], ['Медовая', '#d9a54a']];
 const KG = 2200;
@@ -77,7 +67,7 @@ function render(anim) {
   let list = ITEMS.filter((i) => (favOnly ? fav.has(i.id) : cat === 'all' || i.cat === cat) && (!t || i.name.toLowerCase().includes(t)));
   const g = $('grid');
   g.innerHTML = list.length ? list.map(card).join('') : `<p class="none">${favOnly ? 'Нажмите ♡ на десерте, и он появится здесь.' : 'Ничего не нашлось.'}</p>`;
-  $('secTitle').lastChild.textContent = favOnly ? 'Избранное' : t ? 'Поиск' : (cat === 'all' ? 'Все десерты' : CATS.find((c) => c.id === cat).name);
+  $('secTitle').lastChild.textContent = favOnly ? 'Избранное' : t ? 'Поиск' : (cat === 'all' ? 'Все десерты' : (CATS.find((c) => c.id === cat) || ALL).name);
   if (anim) { g.classList.remove('swap'); void g.offsetWidth; g.classList.add('swap'); }
   g.querySelectorAll('img').forEach((im) => { if (im.complete) im.classList.add('ok'); });
 }
@@ -162,6 +152,8 @@ $('tabbar').onclick = (e) => {
 };
 
 function start(d) {
+  CATS = [ALL].concat((d.categories || []).filter((c) => c && c.id && c.name));
+  if (!CATS.some((c) => c.id === cat)) cat = 'all';
   ITEMS = (d.products || []).filter((p) => p && p.id);
   SLIDES = (d.banners || []).filter((b) => b && b.title);
   byId = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

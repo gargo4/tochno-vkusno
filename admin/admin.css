@@ -83,3 +83,11 @@ textarea{resize:vertical}
 
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.th.emo{font-size:34px;background:#f3e6d6}
+.emojis{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-bottom:10px}
+.emojis button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:20px;cursor:pointer;transition:transform .15s,border-color .15s}
+.emojis button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,106,.25)}
+.emojis button:active{transform:scale(.92)}
+@media(max-width:420px){.emojis{grid-template-columns:repeat(5,1fr)}}
+.tabs button{font-size:14px;padding:10px 6px}
