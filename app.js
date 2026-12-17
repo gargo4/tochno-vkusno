@@ -168,3 +168,19 @@ fetch('/api/site').then((r) => r.ok ? r.json() : Promise.reject(r.status))
   .catch(() => fetch('/data/seed.json').then((r) => r.json()))
   .then(start)
   .catch(() => { $('grid').innerHTML = '<p class="none">Не получилось загрузить меню. Обновите страницу.</p>'; });
+
+/* установка на телефон */
+(() => {
+  const box = $('install'), btn = $('instBtn'), hint = $('instHint');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) return;
+  let ev = null;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ev = e; box.hidden = false; });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) box.hidden = false;
+  btn.onclick = () => {
+    if (ev) { ev.prompt(); ev.userChoice.finally(() => { ev = null; box.hidden = true; }); }
+    else hint.hidden = !hint.hidden;
+  };
+  addEventListener('appinstalled', () => { box.hidden = true; });
+})();

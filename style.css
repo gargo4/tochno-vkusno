@@ -215,3 +215,10 @@ a.cta{display:inline-flex;align-items:center}
 .pic .out{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(43,23,16,.78);color:#f7efe6;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
 .card.off .pic img{filter:grayscale(.7);opacity:.7}
 .loading{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted)}
+
+.install{margin:22px 0 4px;text-align:center}
+.install button{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(90,51,34,.18);background:var(--card,#fffaf4);color:var(--choco,#2b1710);font:700 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.install button::before{content:"";width:18px;height:18px;border-radius:5px;background:url(/img/icon-192.png) center/cover}
+.install button:active{transform:scale(.96)}
+.install p{margin:10px auto 0;max-width:300px;font-size:13px;color:var(--muted,#7d6a5e)}
+.install[hidden],.install p[hidden]{display:none}
