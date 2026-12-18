@@ -104,6 +104,7 @@ function cleanProduct(p, catIds) {
     from: !!p.from,
     badge: BADGES.indexOf(p.badge) >= 0 ? p.badge : '',
     desc: str(p.desc, 300),
+    weight: str(p.weight, 20),
     img: cleanImg(p.img),
     inStock: p.inStock !== false
   };

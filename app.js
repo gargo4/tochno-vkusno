@@ -60,7 +60,7 @@ function card(it) {
   ${it.badge ? `<span class="badge${it.badge === 'Новинка' ? ' olive' : ''}">${esc(it.badge)}</span>` : ''}${it.inStock ? '' : '<span class="out">Нет в наличии</span>'}
   <button class="heart${fav.has(it.id) ? ' on' : ''}" data-fav="${it.id}" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
   <div class="body"><h3>${esc(it.name)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ''}
-  <div class="row"><span class="price">${it.from ? '<small>от </small>' : ''}${rub(it.price)}</span><span data-ctl="${it.id}">${ctl(it)}</span></div></div></article>`;
+  <div class="row"><span class="price">${it.from ? '<small>от </small>' : ''}${rub(it.price)}${it.weight ? `<span class="w">· ${esc(it.weight)}</span>` : ''}</span><span data-ctl="${it.id}">${ctl(it)}</span></div></div></article>`;
 }
 function render(anim) {
   const t = q.trim().toLowerCase();
@@ -115,7 +115,7 @@ document.addEventListener('focusin', (e) => {
 function openPv(id) {
   const it = byId[id];
   $('pvIn').innerHTML = `<button class="x" data-close aria-label="Закрыть">×</button><img class="big" src="${esc(it.img)}" alt="${esc(it.name)}">
-  <div class="pv-b"><h2>${esc(it.name)}</h2>${it.desc ? `<p>${esc(it.desc)}</p>` : ''}<div class="row"><span class="price" style="font-size:22px">${it.from ? '<small>от </small>' : ''}${rub(it.price)}</span><span data-ctl="${id}">${ctl(it)}</span></div></div>`;
+  <div class="pv-b"><h2>${esc(it.name)}</h2>${it.desc ? `<p>${esc(it.desc)}</p>` : ''}<div class="row"><span class="price" style="font-size:22px">${it.from ? '<small>от </small>' : ''}${rub(it.price)}${it.weight ? `<span class="w">· ${esc(it.weight)}</span>` : ''}</span><span data-ctl="${id}">${ctl(it)}</span></div></div>`;
   openSheet($('pv'));
 }
 $('barGo').onclick = () => { cartList(); openSheet($('cart')); };

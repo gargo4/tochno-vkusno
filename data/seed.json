@@ -56,7 +56,8 @@
    "badge": "Хит",
    "desc": "Банан на палочке в молочном шоколаде с шоколадной паутинкой.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "1 шт"
   },
   {
    "id": "klub",
@@ -67,7 +68,8 @@
    "badge": "Хит",
    "desc": "Свежая клубника в бельгийском молочном шоколаде, поштучно.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "1 шт"
   },
   {
    "id": "tri",
@@ -78,7 +80,8 @@
    "badge": "Новинка",
    "desc": "Нежный мусс из тёмного, молочного и белого шоколада в стаканчике.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "250 мл"
   },
   {
    "id": "b1",
@@ -89,7 +92,8 @@
    "badge": "",
    "desc": "Мини-торт на 2–4 порции с надписью по желанию.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "450 г"
   },
   {
    "id": "b2",
@@ -100,7 +104,8 @@
    "badge": "",
    "desc": "Бенто с клубникой и нежным кремом, в коробочке.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "450 г"
   },
   {
    "id": "t1",
@@ -111,7 +116,8 @@
    "badge": "",
    "desc": "Ванильный бисквит, крем-муслин и свежая клубника. 1,5 кг.",
    "inStock": true,
-   "from": true
+   "from": true,
+   "weight": "1,5 кг"
   },
   {
    "id": "t2",
@@ -122,7 +128,8 @@
    "badge": "",
    "desc": "Фисташковый бисквит и малиновый конфи. 1,5 кг.",
    "inStock": true,
-   "from": true
+   "from": true,
+   "weight": "1,5 кг"
   },
   {
    "id": "t3",
@@ -133,7 +140,8 @@
    "badge": "",
    "desc": "Шоколадный бисквит, ганаш и лесные ягоды. 1,5 кг.",
    "inStock": true,
-   "from": true
+   "from": true,
+   "weight": "1,5 кг"
   },
   {
    "id": "t4",
@@ -144,7 +152,8 @@
    "badge": "",
    "desc": "Двухъярусный торт на праздник, украшение ягодами.",
    "inStock": true,
-   "from": true
+   "from": true,
+   "weight": "3 кг"
   },
   {
    "id": "t5",
@@ -155,7 +164,8 @@
    "badge": "",
    "desc": "Шоколадный торт с клубникой в шоколаде сверху.",
    "inStock": true,
-   "from": true
+   "from": true,
+   "weight": "1,5 кг"
   },
   {
    "id": "c1",
@@ -166,7 +176,8 @@
    "badge": "",
    "desc": "Шапочка из сливочного крема и свежие ягоды.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "6 шт"
   },
   {
    "id": "m1",
@@ -177,7 +188,8 @@
    "badge": "",
    "desc": "Ассорти вкусов в подарочной коробке.",
    "inStock": true,
-   "from": false
+   "from": false,
+   "weight": "6 шт"
   }
  ],
  "banners": [

@@ -89,7 +89,7 @@
     $('list').innerHTML = products.map(function (p, i) {
       return '<div class="arow' + (p.inStock ? '' : ' out') + '" data-i="' + i + '">' +
         '<div class="th">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : 'Нет фото') + '</div>' +
-        '<div class="info"><b>' + esc(p.name) + '</b><span>' + esc(catName(p.cat)) + ' · ' + (p.from ? 'от ' : '') + rub(p.price) + '</span>' +
+        '<div class="info"><b>' + esc(p.name) + '</b><span>' + esc(catName(p.cat)) + ' · ' + (p.from ? 'от ' : '') + rub(p.price) + (p.weight ? ' · ' + esc(p.weight) : '') + '</span>' +
         (p.badge ? '<em>' + esc(p.badge) + '</em>' : '') + (p.inStock ? '' : '<span>Нет в наличии</span>') + '</div>' +
         '<div class="acts"><button type="button" data-a="edit">Изменить</button><button type="button" class="del" data-a="del">Убрать</button></div></div>';
     }).join('');
@@ -106,7 +106,7 @@
     $('sheetTitle').textContent = p ? 'Изменить десерт' : 'Новый десерт';
     $('fCat').innerHTML = categories.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.icon + ' ' + c.name) + '</option>'; }).join('');
     $('fName').value = p ? p.name : ''; $('fCat').value = p ? p.cat : (categories[0] ? categories[0].id : ''); $('fBadge').value = p ? p.badge : '';
-    $('fPrice').value = p ? p.price : ''; $('fFrom').checked = !!(p && p.from);
+    $('fPrice').value = p ? p.price : ''; $('fWeight').value = p && p.weight ? p.weight : ''; $('fFrom').checked = !!(p && p.from);
     $('fDesc').value = p ? p.desc : ''; $('fStock').checked = p ? p.inStock : true;
     setPrev($('prev'), 'recrop', photo); show($('formErr'), '');
     openSheet($('sheet'));
@@ -125,7 +125,7 @@
     if (!name) return show($('formErr'), 'Напишите название.');
     if ($('fPrice').value === '' || !isFinite(price) || price < 0) return show($('formErr'), 'Укажите цену числом.');
     var item = { id: editing ? editing.id : '', name: name, cat: $('fCat').value, badge: $('fBadge').value, price: price,
-      from: $('fFrom').checked, desc: $('fDesc').value.trim(), img: photo, inStock: $('fStock').checked };
+      from: $('fFrom').checked, weight: $('fWeight').value.trim(), desc: $('fDesc').value.trim(), img: photo, inStock: $('fStock').checked };
     var next = editing ? products.map(function (p) { return p === editing ? item : p; }) : [item].concat(products);
     persist({ products: next }, editing ? 'Сохранено' : 'Десерт добавлен', $('sheet'));
   });
