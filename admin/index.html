@@ -75,17 +75,13 @@
       </div>
       <div class="field"><label class="label" for="fName">Название</label>
         <input type="text" id="fName" maxlength="80" placeholder="Например: Клубника в шоколаде"></div>
-      <div class="two">
-        <div class="field"><label class="label" for="fCat">Раздел</label><select id="fCat"></select></div>
-        <div class="field"><label class="label" for="fBadge">Значок</label>
-          <select id="fBadge"><option value="">Без значка</option><option>Хит</option><option>Новинка</option></select></div>
-      </div>
+      <div class="field"><label class="label" for="fCat">Раздел</label><select id="fCat"></select></div>
       <div class="two">
         <div class="field"><label class="label" for="fPrice">Цена, ₽</label>
           <input type="number" id="fPrice" inputmode="numeric" min="0" step="1" placeholder="150"></div>
         <label class="check mid"><input type="checkbox" id="fFrom"> Цена «от»</label>
       </div>
-      <div class="field"><label class="label" for="fDesc">Описание</label>
+      <div class="field"><label class="label" for="fDesc">Описание <small>(видно, когда открывают десерт)</small></label>
         <textarea id="fDesc" rows="3" maxlength="300" placeholder="Коротко: из чего, какой вес"></textarea></div>
       <label class="check"><input type="checkbox" id="fStock" checked> В наличии</label>
       <div class="err" id="formErr" hidden></div>
@@ -124,17 +120,13 @@
             <button type="button" class="ghost" id="bRecrop" hidden>Обрезать</button></div>
         </div>
       </div>
-      <div class="field"><label class="label" for="bLabel">Надпись сверху</label>
+      <div class="field"><label class="label" for="bLabel">Надпись сверху <small>(можно оставить пустой)</small></label>
         <input type="text" id="bLabel" maxlength="30" placeholder="Хит недели"></div>
       <div class="field"><label class="label" for="bName">Заголовок</label>
         <input type="text" id="bName" maxlength="60" placeholder="Клубника в шоколаде"></div>
       <div class="field"><label class="label" for="bText">Текст</label>
         <input type="text" id="bText" maxlength="120" placeholder="Свежая клубника и молочный шоколад"></div>
-      <div class="two">
-        <div class="field"><label class="label" for="bBurst">Звёздочка</label>
-          <input type="text" id="bBurst" maxlength="10" placeholder="−20% или 150 ₽"></div>
-        <div class="field"><label class="label" for="bProd">Кнопка «Заказать»</label><select id="bProd"></select></div>
-      </div>
+      <div class="field"><label class="label" for="bProd">Кнопка «Заказать»</label><select id="bProd"></select></div>
       <div class="err" id="bErr" hidden></div>
       <div class="sheet-btns">
         <button type="button" class="ghost" data-close>Отмена</button>

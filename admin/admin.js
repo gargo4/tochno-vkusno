@@ -90,7 +90,7 @@
       return '<div class="arow' + (p.inStock ? '' : ' out') + '" data-i="' + i + '">' +
         '<div class="th">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : 'Нет фото') + '</div>' +
         '<div class="info"><b>' + esc(p.name) + '</b><span>' + esc(catName(p.cat)) + ' · ' + (p.from ? 'от ' : '') + rub(p.price) + '</span>' +
-        (p.badge ? '<em>' + esc(p.badge) + '</em>' : '') + (p.inStock ? '' : '<span>Нет в наличии</span>') + '</div>' +
+        (p.inStock ? '' : '<span>Нет в наличии</span>') + '</div>' +
         '<div class="acts"><button type="button" data-a="edit">Изменить</button><button type="button" class="del" data-a="del">Убрать</button></div></div>';
     }).join('');
   }
@@ -105,7 +105,7 @@
     editing = p || null; photo = p ? p.img : '';
     $('sheetTitle').textContent = p ? 'Изменить десерт' : 'Новый десерт';
     $('fCat').innerHTML = categories.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.icon + ' ' + c.name) + '</option>'; }).join('');
-    $('fName').value = p ? p.name : ''; $('fCat').value = p ? p.cat : (categories[0] ? categories[0].id : ''); $('fBadge').value = p ? p.badge : '';
+    $('fName').value = p ? p.name : ''; $('fCat').value = p ? p.cat : (categories[0] ? categories[0].id : '');
     $('fPrice').value = p ? p.price : ''; $('fFrom').checked = !!(p && p.from);
     $('fDesc').value = p ? p.desc : ''; $('fStock').checked = p ? p.inStock : true;
     setPrev($('prev'), 'recrop', photo); show($('formErr'), '');
@@ -124,7 +124,7 @@
     var name = $('fName').value.trim(), price = Math.round(Number($('fPrice').value));
     if (!name) return show($('formErr'), 'Напишите название.');
     if ($('fPrice').value === '' || !isFinite(price) || price < 0) return show($('formErr'), 'Укажите цену числом.');
-    var item = { id: editing ? editing.id : '', name: name, cat: $('fCat').value, badge: $('fBadge').value, price: price,
+    var item = { id: editing ? editing.id : '', name: name, cat: $('fCat').value, badge: '', price: price,
       from: $('fFrom').checked, desc: $('fDesc').value.trim(), img: photo, inStock: $('fStock').checked };
     var next = editing ? products.map(function (p) { return p === editing ? item : p; }) : [item].concat(products);
     persist({ products: next }, editing ? 'Сохранено' : 'Десерт добавлен', $('sheet'));
@@ -203,7 +203,7 @@
   function bOpen(i) {
     bEditing = i; var b = i >= 0 ? banners[i] : null; bPhoto = b ? b.img : '';
     $('bTitle').textContent = b ? 'Изменить баннер' : 'Новый баннер';
-    $('bLabel').value = b ? b.label : ''; $('bName').value = b ? b.title : ''; $('bText').value = b ? b.text : ''; $('bBurst').value = b ? b.burst : '';
+    $('bLabel').value = b ? b.label : ''; $('bName').value = b ? b.title : ''; $('bText').value = b ? b.text : '';
     $('bProd').innerHTML = '<option value="">Без кнопки заказа (откроет WhatsApp)</option>' +
       products.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' — ' + rub(p.price) + '</option>'; }).join('');
     $('bProd').value = b && b.product ? b.product : '';
@@ -227,7 +227,7 @@
   $('bSave').addEventListener('click', function () {
     var title = $('bName').value.trim();
     if (!title) return show($('bErr'), 'Напишите заголовок.');
-    var item = { label: $('bLabel').value.trim(), title: title, text: $('bText').value.trim(), burst: $('bBurst').value.trim(), img: bPhoto, product: $('bProd').value };
+    var item = { label: $('bLabel').value.trim(), title: title, text: $('bText').value.trim(), burst: '', img: bPhoto, product: $('bProd').value };
     var next = banners.slice(); if (bEditing >= 0) next[bEditing] = item; else next.push(item);
     persist({ banners: next }, bEditing >= 0 ? 'Сохранено' : 'Баннер добавлен', $('bSheet'));
   });

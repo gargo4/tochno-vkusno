@@ -27,7 +27,7 @@ function hero() {
     const it = byId[s.product];
     const cta = it && it.inStock ? `<button class="cta" data-add="${it.id}">Заказать за ${rub(it.price)} →</button>`
       : `<a class="cta" href="${waLink('Здравствуйте! Хочу узнать про «' + s.title + '».')}" target="_blank" rel="noopener">Написать в WhatsApp →</a>`;
-    return `<div class="slide"><div class="ph">${s.img ? `<img src="${esc(s.img)}" alt="">` : ''}</div>${s.burst ? `<div class="burst">${esc(s.burst)}</div>` : ''}
+    return `<div class="slide"><div class="ph">${s.img ? `<img src="${esc(s.img)}" alt="">` : ''}</div>
   <div class="tx">${s.label ? `<span class="label">✦ ${esc(s.label)}</span>` : ''}<h1>${esc(s.title)}</h1>${s.text ? `<p>${esc(s.text)}</p>` : ''}${cta}</div></div>`;
   }).join('');
   $('dots').innerHTML = SLIDES.length > 1 ? SLIDES.map((_, i) => `<button aria-label="Слайд ${i + 1}" data-i="${i}"></button>`).join('') : '';
@@ -57,9 +57,9 @@ function ctl(it) {
 }
 function card(it) {
   return `<article class="card${it.inStock ? '' : ' off'}"><div class="pic" data-open="${it.id}"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" onload="this.classList.add('ok')">
-  ${it.badge ? `<span class="badge${it.badge === 'Новинка' ? ' olive' : ''}">${esc(it.badge)}</span>` : ''}${it.inStock ? '' : '<span class="out">Нет в наличии</span>'}
+  ${it.inStock ? '' : '<span class="out">Нет в наличии</span>'}
   <button class="heart${fav.has(it.id) ? ' on' : ''}" data-fav="${it.id}" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-  <div class="body"><h3>${esc(it.name)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ''}
+  <div class="body"><h3>${esc(it.name)}</h3>
   <div class="row"><span class="price">${it.from ? '<small>от </small>' : ''}${rub(it.price)}</span><span data-ctl="${it.id}">${ctl(it)}</span></div></div></article>`;
 }
 function render(anim) {

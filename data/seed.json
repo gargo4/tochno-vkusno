@@ -53,7 +53,7 @@
    "name": "Банан в шоколаде",
    "price": 150,
    "img": "/img/banan.jpg",
-   "badge": "Хит",
+   "badge": "",
    "desc": "Банан на палочке в молочном шоколаде с шоколадной паутинкой.",
    "inStock": true,
    "from": false
@@ -64,7 +64,7 @@
    "name": "Клубника в молочном шоколаде",
    "price": 150,
    "img": "/img/klubnika.jpg",
-   "badge": "Хит",
+   "badge": "",
    "desc": "Свежая клубника в бельгийском молочном шоколаде, поштучно.",
    "inStock": true,
    "from": false
@@ -75,7 +75,7 @@
    "name": "Три шоколада",
    "price": 300,
    "img": "/img/tri.jpg",
-   "badge": "Новинка",
+   "badge": "",
    "desc": "Нежный мусс из тёмного, молочного и белого шоколада в стаканчике.",
    "inStock": true,
    "from": false
@@ -182,26 +182,26 @@
  ],
  "banners": [
   {
-   "label": "Хит недели",
+   "label": "",
    "title": "Клубника в шоколаде",
    "text": "Свежая клубника и молочный шоколад, поштучно.",
-   "burst": "150 ₽",
+   "burst": "",
    "img": "/img/klubnika.jpg",
    "product": "klub"
   },
   {
-   "label": "Новинка",
+   "label": "",
    "title": "Три шоколада",
    "text": "Мусс в три слоя в фирменном стаканчике.",
-   "burst": "NEW",
+   "burst": "",
    "img": "/img/tri.jpg",
    "product": "tri"
   },
   {
-   "label": "Любимое детьми",
+   "label": "",
    "title": "Банан в шоколаде",
    "text": "На палочке, удобно взять с собой.",
-   "burst": "150 ₽",
+   "burst": "",
    "img": "/img/banan.jpg",
    "product": "banan"
   }

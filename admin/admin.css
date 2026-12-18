@@ -91,3 +91,4 @@ textarea{resize:vertical}
 .emojis button:active{transform:scale(.92)}
 @media(max-width:420px){.emojis{grid-template-columns:repeat(5,1fr)}}
 .tabs button{font-size:14px;padding:10px 6px}
+.label small{text-transform:none;letter-spacing:0;font-weight:600;opacity:.8}
