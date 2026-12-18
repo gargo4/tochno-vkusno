@@ -103,8 +103,15 @@ document.addEventListener('click', (e) => {
 });
 
 /* sheets */
-function openSheet(el) { el.hidden = false; requestAnimationFrame(() => el.classList.add('open')); }
-function closeSheet(el) { el.classList.remove('open'); setTimeout(() => { el.hidden = true; }, 380); }
+function openSheet(el) { el.hidden = false; document.documentElement.classList.add('lock'); requestAnimationFrame(() => el.classList.add('open')); }
+function closeSheet(el) {
+  el.classList.remove('open');
+  setTimeout(() => { el.hidden = true; if (!document.querySelector('.sheet.open')) document.documentElement.classList.remove('lock'); }, 380);
+}
+/* поле ввода не прячется под клавиатурой */
+document.addEventListener('focusin', (e) => {
+  if (e.target.closest && e.target.closest('.sheet-in') && /INPUT|TEXTAREA/.test(e.target.tagName)) setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+});
 function openPv(id) {
   const it = byId[id];
   $('pvIn').innerHTML = `<button class="x" data-close aria-label="Закрыть">×</button><img class="big" src="${esc(it.img)}" alt="${esc(it.name)}">
