@@ -121,7 +121,9 @@ function openPv(id) {
 $('barGo').onclick = () => { cartList(); openSheet($('cart')); };
 let get = 'pickup';
 $('get').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; get = b.dataset.v; [...$('get').children].forEach((x) => x.classList.toggle('on', x === b)); $('addrF').hidden = get !== 'delivery'; };
+$('send').disabled = true; $('agree').onchange = () => { $('send').disabled = !$('agree').checked; };
 $('send').onclick = () => {
+  if (!$('agree').checked) return;
   const lines = Object.keys(cart).map((id, i) => `${i + 1}. ${byId[id].name} × ${cart[id]} = ${rub(byId[id].price * cart[id])}`);
   const name = $('name').value.trim(), note = $('note').value.trim();
   const t = ['Здравствуйте! Хочу сделать заказ.', name ? 'Меня зовут: ' + name : null, get === 'pickup' ? 'Заберу сам(а)' : 'Нужна доставка: ' + ($('addr').value.trim() || 'адрес уточню'), '', 'Заказ:', ...lines, '', 'Итого: ' + rub(totals().s), note ? 'Пожелания: ' + note : null, '', 'Спасибо!'].filter((x) => x !== null).join('\n');
@@ -141,7 +143,9 @@ $('wr').oninput = (e) => setW(+e.target.value);
 $('txt').oninput = steps; $('date').onchange = steps;
 const d0 = new Date(Date.now() + 2 * 864e5); $('date').min = d0.toISOString().slice(0, 10);
 function steps() { const done = [1, 1, 1, $('txt').value.trim() || $('date').value ? 1 : 0]; [...$('steps').children].forEach((s, i) => s.classList.toggle('on', !!done[i])); }
+$('bSend').disabled = true; $('agreeB').onchange = () => { $('bSend').disabled = !$('agreeB').checked; };
 $('bSend').onclick = () => {
+  if (!$('agreeB').checked) return;
   const dt = $('date').value ? new Date($('date').value).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : 'уточню';
   const t = ['Здравствуйте! Хочу заказать торт.', 'Повод: ' + occ, 'Вес: ' + String(w).replace('.', ',') + ' кг', 'Начинка: ' + fill, 'Надпись: ' + ($('txt').value.trim() || 'без надписи'), 'Дата: ' + dt, 'Ориентир по цене: ' + $('est').textContent, '', 'Подскажите, пожалуйста, точную стоимость. Спасибо!'].join('\n');
   window.open(waLink(t), '_blank');
